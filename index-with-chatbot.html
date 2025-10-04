@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Berntsen Multiservice – Få øyeblikkelig estimat</title>
+  <style>
+    body { 
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; 
+      margin: 0; 
+      background: linear-gradient(135deg, #0e0e0f 0%, #161618 100%);
+      color: #f2f2f2; 
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 40px 0;
+    }
+    
+    .header h1 {
+      color: #ff7a00;
+      font-size: 3em;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .header p {
+      color: #9ea0a6;
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    
+    .service-card {
+      background: #161618;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid #2a2a2c;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(255, 122, 0, 0.2);
+    }
+    
+    .service-icon {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+    }
+    
+    .service-card h3 {
+      color: #ff7a00;
+      margin-bottom: 10px;
+    }
+    
+    .service-card p {
+      color: #9ea0a6;
+      font-size: 0.9em;
+    }
+    
+    .cta-section {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #ff7a00, #e25822);
+      border-radius: 20px;
+      color: white;
+    }
+    
+    .cta-section h2 {
+      font-size: 2.2em;
+      margin-bottom: 15px;
+    }
+    
+    .cta-section p {
+      font-size: 1.1em;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+    
+    .cta-button {
+      background: white;
+      color: #ff7a00;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .cta-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    
+    .contact-section {
+      background: #161618;
+      border-radius: 16px;
+      padding: 30px;
+      border: 1px solid #2a2a2c;
+    }
+    
+    .contact-section h2 {
+      color: #ff7a00;
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+    }
+    
+    .contact-form label { 
+      display: block; 
+      margin: 12px 0 6px; 
+      color: #f2f2f2;
+      font-weight: 500;
+    }
+    
+    .contact-form input, 
+    .contact-form textarea, 
+    .contact-form button { 
+      width: 100%; 
+      padding: 12px; 
+      border-radius: 10px; 
+      border: 1px solid #2a2a2c; 
+      background: #0f0f11; 
+      color: #fff; 
+      font-size: 1em;
+      transition: border-color 0.3s ease;
+    }
+    
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #ff7a00;
+      outline: none;
+    }
+    
+    .contact-form button { 
+      cursor: pointer; 
+      margin-top: 14px; 
+      background: linear-gradient(135deg, #ff7a00, #e25822); 
+      border: none; 
+      font-weight: 700; 
+      transition: transform 0.2s ease;
+    }
+    
+    .contact-form button:hover {
+      transform: scale(1.02);
+    }
+    
+    .ok { 
+      background: #0f2e12; 
+      color: #7dff9b; 
+      padding: 10px 12px; 
+      border-radius: 12px; 
+      margin-top: 12px; 
+      display: none; 
+    }
+    
+    .err { 
+      background: #2e0f0f; 
+      color: #ff9b7d; 
+      padding: 10px 12px; 
+      border-radius: 12px; 
+      margin-top: 12px; 
+      display: none; 
+    }
+    
+    small { 
+      color: #9ea0a6; 
+    }
+    
+    .contact-info {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid #2a2a2c;
+    }
+    
+    /* Chatbot Styles */
+    .chatbot-container {
+      background: #161618;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      overflow: hidden;
+      height: 600px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #2a2a2c;
+    }
+    
+    .chat-header {
+      background: linear-gradient(135deg, #ff7a00 0%, #e25822 100%);
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+    
+    .chat-header h2 {
+      font-size: 1.3em;
+      margin-bottom: 5px;
+    }
+    
+    .chat-header p {
+      opacity: 0.9;
+      font-size: 0.9em;
+      margin: 0;
+    }
+    
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background: #0f0f11;
+    }
+    
+    .message {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    
+    .message.bot {
+      justify-content: flex-start;
+    }
+    
+    .message.user {
+      justify-content: flex-end;
+    }
+    
+    .message-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      font-size: 0.9em;
+      flex-shrink: 0;
+    }
+    
+    .message.bot .message-avatar {
+      background: linear-gradient(135deg, #ff7a00, #e25822);
+    }
+    
+    .message.user .message-avatar {
+      background: linear-gradient(135deg, #2a2a2c, #404040);
+    }
+    
+    .message-content {
+      max-width: 70%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      line-height: 1.4;
+    }
+    
+    .message.bot .message-content {
+      background: #2a2a2c;
+      border-bottom-left-radius: 6px;
+    }
+    
+    .message.user .message-content {
+      background: #ff7a00;
+      border-bottom-right-radius: 6px;
+    }
+    
+    .quick-questions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+    
+    .quick-question {
+      background: #404040;
+      border: 1px solid #555;
+      color: #f2f2f2;
+      padding: 6px 12px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 0.8em;
+      transition: all 0.3s ease;
+    }
+    
+    .quick-question:hover {
+      background: #ff7a00;
+      border-color: #ff7a00;
+    }
+    
+    .chat-input {
+      padding: 20px;
+      background: #161618;
+      border-top: 1px solid #2a2a2c;
+    }
+    
+    .input-container {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    
+    .chat-input input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid #2a2a2c;
+      border-radius: 25px;
+      background: #0f0f11;
+      color: #f2f2f2;
+      font-size: 1em;
+      outline: none;
+    }
+    
+    .chat-input input:focus {
+      border-color: #ff7a00;
+    }
+    
+    .send-button {
+      background: linear-gradient(135deg, #ff7a00, #e25822);
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+    
+    .send-button:hover {
+      transform: scale(1.05);
+    }
+    
+    .estimate-card {
+      background: linear-gradient(135deg, #0f2e12, #1a4d1f);
+      border: 1px solid #7dff9b;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 10px;
+    }
+    
+    .estimate-card h4 {
+      color: #7dff9b;
+      margin-bottom: 10px;
+      margin-top: 0;
+    }
+    
+    .estimate-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 0.9em;
+    }
+    
+    .contact-form-inline {
+      background: #2a2a2c;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 10px;
+    }
+    
+    .contact-form-inline h4 {
+      color: #ff7a00;
+      margin-bottom: 10px;
+      margin-top: 0;
+    }
+    
+    .form-group {
+      margin-bottom: 10px;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #404040;
+      border-radius: 6px;
+      background: #0f0f11;
+      color: #f2f2f2;
+      font-size: 0.9em;
+    }
+    
+    .form-group input:focus {
+      border-color: #ff7a00;
+      outline: none;
+    }
+    
+    .submit-btn {
+      background: #ff7a00;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9em;
+      font-weight: bold;
+    }
+    
+    @media (max-width: 768px) {
+      .main-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+      
+      .header h1 {
+        font-size: 2.2em;
+      }
+      
+      .chatbot-container {
+        height: 500px;
+      }
+      
+      .message-content {
+        max-width: 85%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Berntsen Multiservice</h1>
+      <p>Profesjonelle håndverkstjenester i Kristiansand og omegn</p>
+      
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Maling & Finish</h3>
+          <p>Innvendig og utvendig maling av høy kvalitet</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏗️</div>
+          <h3>Terrasser & Uteplasser</h3>
+          <p>Bygging av terrasser og utendørs områder</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏠</div>
+          <h3>Vinterhager</h3>
+          <p>Planlegging og bygging av vinterhager</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🧱</div>
+          <h3>Isolering</h3>
+          <p>Energieffektiv isolering av boliger</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏢</div>
+          <h3>Fasadearbeid</h3>
+          <p>Kledning og vedlikehold av fasader</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🪟</div>
+          <h3>Vinduer & Dører</h3>
+          <p>Montering og utskifting av vinduer</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="cta-section">
+      <h2>Få øyeblikkelig prisestimat!</h2>
+      <p>Vår intelligente befaring-assistent hjelper deg med å estimere kostnader og tid for ditt prosjekt</p>
+      <button class="cta-button" onclick="scrollToChatbot()">Start befaring nå →</button>
+    </div>
+    
+    <div class="main-content">
+      <div class="contact-section">
+        <h2>Kontakt oss direkte</h2>
+        <p><small>Fyll ut skjemaet – så tar vi kontakt. Felter merket * er påkrevd.</small></p>
+        
+        <form id="lead-form" class="contact-form">
+          <label for="name">Navn *</label>
+          <input id="name" name="name" required />
+
+          <label for="email">E-post</label>
+          <input id="email" type="email" name="email" />
+
+          <label for="phone">Telefon</label>
+          <input id="phone" name="phone" />
+
+          <label for="message">Hva gjelder det?</label>
+          <textarea id="message" name="message" rows="5"></textarea>
+
+          <button type="submit">Send forespørsel</button>
+          <div class="ok" id="ok">Takk! Vi har registrert henvendelsen din.</div>
+          <div class="err" id="err">Oops! Noe gikk galt. Prøv igjen.</div>
+        </form>
+        
+        <div class="contact-info">
+          <p><small>📧 E-post: norman@berntsen-multiservice.no</small></p>
+          <p><small>📞 Telefon: 929 39 628</small></p>
+        </div>
+      </div>
+      
+      <div class="chatbot-container" id="chatbotContainer">
+        <div class="chat-header">
+          <h2>🔨 Befaring Assistent</h2>
+          <p>Jeg hjelper deg med å estimere tid, materialer og kostnader</p>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+          <div class="message bot">
+            <div class="message-avatar">BA</div>
+            <div class="message-content">
+              Hei! Jeg er din befaring-assistent fra Berntsen Multiservice. Jeg kan hjelpe deg med å estimere kostnader og tid for oppussingsprosjekter. 
+              
+              <div class="quick-questions">
+                <div class="quick-question" onclick="askQuestion('Jeg vil male huset mitt')">🎨 Male hus</div>
+                <div class="quick-question" onclick="askQuestion('Trenger ny terrasse')">🏗️ Terrasse</div>
+                <div class="quick-question" onclick="askQuestion('Vil bygge vinterhage')">🏠 Vinterhage</div>
+                <div class="quick-question" onclick="askQuestion('Trenger isolering')">🧱 Isolering</div>
+                <div class="quick-question" onclick="askQuestion('Fasadearbeid')">🏢 Fasade</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="chat-input">
+          <div class="input-container">
+            <input type="text" id="messageInput" placeholder="Beskriv ditt prosjekt..." />
+            <button class="send-button" onclick="sendMessage()" id="sendButton">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Kunnskapsbase for estimater
+    const knowledgeBase = {
+      maling: {
+        keywords: ['male', 'maling', 'farge', 'pensle', 'rull'],
+        pricePerSqm: 150,
+        timePerSqm: 0.5,
+        materials: ['Maling', 'Pensler', 'Ruller', 'Plastikk', 'Sparkelmasse']
+      },
+      terrasse: {
+        keywords: ['terrasse', 'dekk', 'uteplass', 'terrassedekke'],
+        pricePerSqm: 800,
+        timePerSqm: 2,
+        materials: ['Terrasseplanker', 'Bærere', 'Skruer', 'Impregnering']
+      },
+      vinterhage: {
+        keywords: ['vinterhage', 'glasshus', 'vinterrom'],
+        pricePerSqm: 12000,
+        timePerSqm: 8,
+        materials: ['Glass', 'Aluminiumsprofiler', 'Isolasjon', 'Ventilasjon']
+      },
+      isolering: {
+        keywords: ['isolere', 'isolasjon', 'kulde', 'varme'],
+        pricePerSqm: 200,
+        timePerSqm: 1,
+        materials: ['Isolasjon', 'Dampsperre', 'Gips', 'Lister']
+      },
+      fasade: {
+        keywords: ['fasade', 'kledning', 'utvendig', 'vegg'],
+        pricePerSqm: 600,
+        timePerSqm: 1.5,
+        materials: ['Kledning', 'Underlagsbord', 'Impregnering', 'Beslag']
+      },
+      vindu: {
+        keywords: ['vindu', 'vinduer', 'glass'],
+        pricePerUnit: 8000,
+        timePerUnit: 4,
+        materials: ['Vindu', 'Tetting', 'Montering', 'Finish']
+      },
+      bod: {
+        keywords: ['bod', 'uthus', 'lager'],
+        pricePerSqm: 4000,
+        timePerSqm: 6,
+        materials: ['Trelast', 'Tak', 'Dør', 'Fundament']
+      }
+    };
+
+    let conversationState = {
+      projectType: null,
+      area: null,
+      details: {},
+      userInfo: {}
+    };
+
+    function scrollToChatbot() {
+      document.getElementById('chatbotContainer').scrollIntoView({ 
+        behavior: 'smooth' 
+      });
+      // Fokuser på input-feltet
+      setTimeout(() => {
+        document.getElementById('messageInput').focus();
+      }, 500);
+    }
+
+    function addMessage(content, isUser = false, isHtml = false) {
+      const messagesContainer = document.getElementById('chatMessages');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+      
+      const avatar = document.createElement('div');
+      avatar.className = 'message-avatar';
+      avatar.textContent = isUser ? 'DU' : 'BA';
+      
+      const messageContent = document.createElement('div');
+      messageContent.className = 'message-content';
+      
+      if (isHtml) {
+        messageContent.innerHTML = content;
+      } else {
+        messageContent.textContent = content;
+      }
+      
+      if (isUser) {
+        messageDiv.appendChild(messageContent);
+        messageDiv.appendChild(avatar);
+      } else {
+        messageDiv.appendChild(avatar);
+        messageDiv.appendChild(messageContent);
+      }
+      
+      messagesContainer.appendChild(messageDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function analyzeMessage(message) {
+      const lowerMessage = message.toLowerCase();
+      
+      // Finn prosjekttype
+      for (const [type, data] of Object.entries(knowledgeBase)) {
+        if (data.keywords.some(keyword => lowerMessage.includes(keyword))) {
+          conversationState.projectType = type;
+          break;
+        }
+      }
+      
+      // Finn areal (kvadratmeter)
+      const areaMatch = lowerMessage.match(/(\d+)\s*(kvm|m2|kvadratmeter|kvadrat)/);
+      if (areaMatch) {
+        conversationState.area = parseInt(areaMatch[1]);
+      }
+      
+      // Finn antall (for vinduer, dører etc.)
+      const countMatch = lowerMessage.match(/(\d+)\s*(vindu|vinduer|dør|dører)/);
+      if (countMatch) {
+        conversationState.details.count = parseInt(countMatch[1]);
+        conversationState.details.unit = countMatch[2];
+      }
+    }
+
+    function generateEstimate() {
+      if (!conversationState.projectType) {
+        return null;
+      }
+      
+      const projectData = knowledgeBase[conversationState.projectType];
+      let estimate = {
+        type: conversationState.projectType,
+        materials: projectData.materials,
+        totalCost: 0,
+        totalTime: 0,
+        breakdown: []
+      };
+      
+      if (conversationState.area && projectData.pricePerSqm) {
+        const materialCost = conversationState.area * projectData.pricePerSqm * 0.6;
+        const laborCost = conversationState.area * projectData.pricePerSqm * 0.4;
+        
+        estimate.totalCost = conversationState.area * projectData.pricePerSqm;
+        estimate.totalTime = conversationState.area * projectData.timePerSqm;
+        
+        estimate.breakdown.push({
+          item: 'Materialer',
+          cost: materialCost
+        });
+        estimate.breakdown.push({
+          item: 'Arbeid',
+          cost: laborCost
+        });
+      } else if (conversationState.details.count && projectData.pricePerUnit) {
+        estimate.totalCost = conversationState.details.count * projectData.pricePerUnit;
+        estimate.totalTime = conversationState.details.count * projectData.timePerUnit;
+        
+        estimate.breakdown.push({
+          item: `${conversationState.details.count} ${conversationState.details.unit}`,
+          cost: estimate.totalCost
+        });
+      }
+      
+      return estimate;
+    }
+
+    function formatEstimate(estimate) {
+      const typeNames = {
+        maling: 'Maling',
+        terrasse: 'Terrasse',
+        vinterhage: 'Vinterhage',
+        isolering: 'Isolering',
+        fasade: 'Fasadearbeid',
+        vindu: 'Vinduer',
+        bod: 'Bod/Uthus'
+      };
+      
+      let html = `
+        <div class="estimate-card">
+          <h4>💰 Estimat for ${typeNames[estimate.type] || estimate.type}</h4>
+      `;
+      
+      estimate.breakdown.forEach(item => {
+        html += `
+          <div class="estimate-item">
+            <span>${item.item}:</span>
+            <span>${item.cost.toLocaleString('no-NO')} kr</span>
+          </div>
+        `;
+      });
+      
+      html += `
+          <div class="estimate-item" style="border-top: 1px solid #7dff9b; padding-top: 5px; font-weight: bold;">
+            <span>Totalt:</span>
+            <span>${estimate.totalCost.toLocaleString('no-NO')} kr</span>
+          </div>
+          <div class="estimate-item">
+            <span>Estimert tid:</span>
+            <span>${Math.ceil(estimate.totalTime)} timer</span>
+          </div>
+        </div>
+      `;
+      
+      return html;
+    }
+
+    function generateResponse(message) {
+      analyzeMessage(message);
+      
+      let response = '';
+      let hasEstimate = false;
+      
+      if (!conversationState.projectType) {
+        response = "Jeg forstår ikke helt hvilken type prosjekt du tenker på. Kan du fortelle meg mer om hva du vil gjøre? For eksempel maling, terrasse, vinterhage, isolering eller fasadearbeid?";
+      } else if (!conversationState.area && !conversationState.details.count) {
+        const typeNames = {
+          maling: 'maling',
+          terrasse: 'terrasse',
+          vinterhage: 'vinterhage',
+          isolering: 'isolering',
+          fasade: 'fasadearbeid',
+          vindu: 'vinduer',
+          bod: 'bod/uthus'
+        };
+        
+        if (conversationState.projectType === 'vindu') {
+          response = `Flott at du vil skifte ${typeNames[conversationState.projectType]}! For å gi deg et godt estimat trenger jeg å vite hvor mange vinduer det dreier seg om.`;
+        } else {
+          response = `Flott at du vil ha ${typeNames[conversationState.projectType]}! For å gi deg et godt estimat trenger jeg å vite hvor mange kvadratmeter det dreier seg om.`;
+        }
+      } else {
+        const estimate = generateEstimate();
+        if (estimate && estimate.totalCost > 0) {
+          response = "Her er et foreløpig estimat basert på informasjonen du har gitt:";
+          hasEstimate = estimate;
+        } else {
+          response = "Jeg trenger litt mer informasjon for å gi deg et godt estimat. Kan du være mer spesifikk om prosjektet ditt?";
+        }
+      }
+      
+      return { text: response, estimate: hasEstimate };
+    }
+
+    function showContactForm() {
+      return `
+        <div class="contact-form-inline">
+          <h4>📞 Få detaljert tilbud</h4>
+          <p style="margin-bottom: 10px; font-size: 0.9em;">Dette er kun et estimat. Vil du ha et nøyaktig tilbud?</p>
+          <div class="form-group">
+            <input type="text" placeholder="Ditt navn" id="contactName">
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="E-post" id="contactEmail">
+          </div>
+          <div class="form-group">
+            <input type="tel" placeholder="Telefon" id="contactPhone">
+          </div>
+          <button class="submit-btn" onclick="submitContact()">Send forespørsel</button>
+        </div>
+      `;
+    }
+
+    async function submitContact() {
+      const name = document.getElementById('contactName').value;
+      const email = document.getElementById('contactEmail').value;
+      const phone = document.getElementById('contactPhone').value;
+      
+      if (!name) {
+        alert('Vennligst fyll inn navn');
+        return;
+      }
+      
+      // Integrer med eksisterende lead-system
+      const payload = {
+        name: name,
+        email: email,
+        phone: phone,
+        message: `Chatbot lead: ${conversationState.projectType} prosjekt. Estimat: ${JSON.stringify(conversationState)}`,
+        source: 'chatbot'
+      };
+
+      try {
+        const res = await fetch('/.netlify/functions/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        
+        if (res.ok) {
+          addMessage("Takk! Vi har registrert din forespørsel og vil kontakte deg snart for en detaljert befaring. 📞");
+        } else {
+          throw new Error('Network error');
+        }
+      } catch (error) {
+        addMessage("Det oppstod en feil. Vennligst ring oss direkte på 929 39 628 eller send e-post til norman@berntsen-multiservice.no");
+      }
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const message = input.value.trim();
+      
+      if (!message) return;
+      
+      // Legg til brukermelding
+      addMessage(message, true);
+      input.value = '';
+      
+      // Simuler tenketid
+      setTimeout(() => {
+        const response = generateResponse(message);
+        
+        if (response.estimate) {
+          const estimateHtml = formatEstimate(response.estimate);
+          const contactHtml = showContactForm();
+          addMessage(response.text + estimateHtml + contactHtml, false, true);
+        } else {
+          addMessage(response.text, false);
+        }
+      }, 1000);
+    }
+
+    function askQuestion(question) {
+      document.getElementById('messageInput').value = question;
+      sendMessage();
+    }
+
+    // Event listeners
+    document.getElementById('messageInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+
+    // Eksisterende kontaktskjema
+    const form = document.getElementById('lead-form');
+    const ok = document.getElementById('ok');
+    const err = document.getElementById('err');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      ok.style.display = 'none';
+      err.style.display = 'none';
+
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        message: document.getElementById('message').value.trim(),
+        source: 'website'
+      };
+
+      try {
+        const res = await fetch('/.netlify/functions/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('Bad status');
+        const data = await res.json();
+        if (data.ok) {
+          ok.style.display = 'block';
+          form.reset();
+        } else {
+          throw new Error('Not ok');
+        }
+      } catch (e) {
+        err.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
+
